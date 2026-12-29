@@ -153,8 +153,14 @@ function vitePluginManusDebugCollector(): Plugin {
 // as Express. Runtime-only secrets never enter the browser bundle. Express keeps
 // serving this path dynamically when the application server is selected.
 function vitePluginPublicPlatformConfig(): Plugin {
+  const isGithubPagesBuild = process.env.BINWISE_GITHUB_PAGES === "true";
   return {
     name: "manus-public-platform-config",
+    transformIndexHtml(html) {
+      return isGithubPagesBuild
+        ? html.replace(/\s*<script src="\/api\/platform\/config\.js"><\/script>\s*/u, "\n")
+        : html;
+    },
     configureServer(server) {
       server.middlewares.use("/api/platform/config.js", (_req, res) => {
         res.setHeader("Content-Type", "application/javascript");
@@ -163,6 +169,7 @@ function vitePluginPublicPlatformConfig(): Plugin {
       });
     },
     generateBundle() {
+      if (isGithubPagesBuild) return;
       this.emitFile({ type: "asset", fileName: "api/platform/config.js", source: publicPlatformScript() });
     },
   };
@@ -171,6 +178,7 @@ function vitePluginPublicPlatformConfig(): Plugin {
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
+  base: process.env.BINWISE_GITHUB_PAGES === "true" ? "/binwise-blainville-calendar/" : "/",
   plugins,
   resolve: {
     alias: {

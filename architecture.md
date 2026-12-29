@@ -8,6 +8,8 @@
 - The selected sector, language and year are stored locally. The app displays the first upcoming event in the selected year and the next several collection events.
 - Vitest tests exercise real schedule generation, sector weekday separation, alternating categories, across-year bounds, overrides and malformed JSON rejection.
 - Static app routes are declared at `/`; no extra pages or API routes are introduced.
+- Standard Vite/Manus Preview builds retain `/` as their base. `pnpm build:pages` enables a separate GitHub Pages mode using `/binwise-blainville-calendar/`, omits the Manus-only public runtime script, and copies the finished static output into `docs/` with `.nojekyll`.
+- GitHub Pages uses branch publishing from `main` / `docs`; after each code update, regenerate and commit `docs/`. The repository's Pages setting must be enabled by an owner with the required GitHub plan/permissions.
 
 ## Design direction — Civic field guide
 A clear, contemporary municipal utility that takes its color language from the supplied Blainville calendar: saturated civic blue, soft sky-blue highlights, warm paper background, and small amber/brown accents. The interface modernizes the source's strong blue/yellow blocks rather than reproducing the dense print calendar.

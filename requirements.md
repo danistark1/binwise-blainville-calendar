@@ -12,6 +12,7 @@ Build a professional, mobile-friendly web application that tells Blainville resi
 - Keep a selected sector, language and year convenient between visits on the same device.
 - Provide English and French interface labels, official-calendar citation, and a link to Blainville's address lookup and official collection page.
 - Work responsively, with accessible text labels and reduced-motion support.
+- Support GitHub Pages branch publishing from `main` / `docs`, with repository-subpath assets and a reproducible build command.
 
 ## Verified 2027 schedule model
 Official source: [Blainville residential collection calendar 2027](https://blainville.ca/storage/app/media/Services/Environnement%20et%20voirie/Collectes/calendrier_collectes_2027.pdf) and [city collection information](https://blainville.ca/services/environnement-et-voirie/collectes-et-matieres-residuelles).
@@ -30,3 +31,4 @@ The annual schedule data model captures the organic collection weekday and first
 - Address geocoding, street/sector inference, push notifications, and a city-maintained live API.
 - Large-item collection, branches, Christmas trees, or appliance pickups: those services are request-based or separately scheduled and are not among the three everyday bins requested.
 - Claiming that a local schedule edit is shared across residents or published automatically.
+- Changing the GitHub repository's visibility or assuming that Pages can be enabled on a private repository under every GitHub plan.
