@@ -276,7 +276,7 @@ function weekdayLabel(day: number, language: Language): string {
 export default function Home() {
   const initialPreferences = getPreferences();
   const initialSchedules = mergeSchedules(DEFAULT_SCHEDULES, getSavedSchedules());
-  const [sector, setSector] = useState<Sector>(initialPreferences.sector === "south" ? "south" : "north");
+  const [sector, setSector] = useState<Sector>(initialPreferences.sector === "north" ? "north" : "south");
   const [language, setLanguage] = useState<Language>(initialPreferences.language === "fr" ? "fr" : "en");
   const [storedSchedules, setStoredSchedules] = useState<AnnualSchedule[]>(getSavedSchedules);
   const [selectedYear, setSelectedYear] = useState<number>(

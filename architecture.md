@@ -5,7 +5,7 @@
 - Business logic lives in `client/src/data/schedules.ts`: annual schedule types, base 2027 data, recurrence generation, override support, JSON validation and persistence helpers. UI stays separate in `client/src/pages/Home.tsx`.
 - Built-in 2027 schedule is an annual data record. New schedules can be entered with an in-app form and imported/exported as portable JSON. Local edits use browser storage and are intentionally not described as centrally published.
 - Collection entries are generated from ISO calendar dates and weekday recurrence in UTC, avoiding local timezone/DST drift. North and south events are calculated from the same data types and shared generator.
-- The selected sector, language and year are stored locally. The app displays the first upcoming event in the selected year and the next several collection events.
+- The selected sector, language and year are stored locally. When no sector preference exists, the app defaults to south; saved sector choices are honored. The app displays the first upcoming event in the selected year and the next several collection events.
 - Vitest tests exercise real schedule generation, sector weekday separation, alternating categories, across-year bounds, overrides and malformed JSON rejection.
 - Static app routes are declared at `/`; no extra pages or API routes are introduced.
 - Standard Vite/Manus Preview builds retain `/` as their base. `pnpm build:pages` enables a separate GitHub Pages mode using `/binwise-blainville-calendar/`, omits the Manus-only public runtime script, and copies the finished static output into `docs/` with `.nojekyll`.

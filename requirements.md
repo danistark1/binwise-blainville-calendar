@@ -4,7 +4,7 @@
 Build a professional, mobile-friendly web application that tells Blainville residents which collection bin to put at the curb for the 2027 calendar year, using the supplied calendar and official city schedule.
 
 ## Required behavior
-- Let a resident choose the north or south collection sector; never infer an address or silently assume the sector.
+- Default to the south sector when no sector preference is saved. Let residents switch between north and south; never infer a sector from an address.
 - Show the next collection prominently, including the date, bin type, clear color coding and recognizable bin illustration.
 - Show a short list of upcoming collection dates and a year selector.
 - Support three bin types: blue/recycling, brown/organics, and grey (city's black household-waste bin; rendered grey to match the requested category).
